@@ -1,75 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistem Spin Nama UiTM</title>
+<meta name="theme-color" content="#08152d">
+<title>UiTM Lucky Spin | Premium Edition</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#101d42,#293f75);
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-.container {
-  max-width: 850px;
-  margin: auto;
-  background: white;
-  color: #17264a;
-  padding: 25px;
-  border-radius: 18px;
-}
-h1 { color: #17264a; }
-canvas {
-  width: 100%;
-  max-width: 450px;
-  height: auto;
-}
-textarea {
-  width: 90%;
-  height: 130px;
-  padding: 12px;
-  border: 1px solid #aaa;
-  border-radius: 10px;
-  font-size: 16px;
-}
-button {
-  padding: 14px 28px;
-  margin: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: #173d86;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:hover { background: #e3a521; }
-#winner {
-  font-size: 27px;
-  font-weight: bold;
-  color: #bd7910;
-  margin: 15px;
-}
+:root{--navy:#07142b;--navy2:#10264a;--gold:#e8bd62;--gold2:#ffdf91;--muted:#aab8d0;--panel:rgba(17,37,70,.82);--line:rgba(232,189,98,.24)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f7f8fc;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#244574 0%,#0b1b37 42%,#050c1b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d8b56a 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+header{max-width:1320px;margin:auto;padding:24px 28px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:19px;box-shadow:0 0 24px #d7a94322;background:linear-gradient(145deg,#19345d,#09152c)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}.brand strong{font-size:17px;letter-spacing:1.4px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+button,.file-label{border:1px solid var(--line);background:#172d50;color:#f6f7fb;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;transition:.2s;font-size:12px;letter-spacing:.3px}
+button:hover,.file-label:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 25px #0004}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.gold-btn{background:linear-gradient(135deg,#f7d98f,#bd862b);border:0;color:#1a2340;box-shadow:0 8px 28px #d6a33b35}
+main{max-width:1320px;margin:auto;padding:18px 28px 42px}
+.hero{text-align:center;margin:12px 0 25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:800}
+h1{font-size:clamp(30px,5vw,54px);margin:10px 0 7px;letter-spacing:1px;line-height:1.05}.gradient{background:linear-gradient(100deg,#fff2c8,#e9bd62 48%,#fff0c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.8fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 55px #0003;backdrop-filter:blur(14px)}
+.wheel-panel{padding:20px 20px 22px;text-align:center;position:relative;overflow:hidden}
+.wheel-panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.wheel-wrap{width:min(100%,560px);margin:0 auto;position:relative;filter:drop-shadow(0 16px 24px #0007)}
+canvas#wheel{width:100%;height:auto;display:block}
+.pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:43px solid #ffe4a0;filter:drop-shadow(0 4px 5px #0009)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff4ca,#d7a642 40%,#81551b 100%);border:5px solid #fff0c3;box-shadow:0 0 0 5px #a8762c,0 0 28px #f3c76588;display:grid;place-items:center;color:#192440;font-size:clamp(10px,2vw,17px);font-weight:1000;letter-spacing:1px}
+.spin-btn{font-size:17px;letter-spacing:2px;padding:17px 48px;border-radius:14px;min-width:220px;margin:12px 0 4px}
+.hint{color:#9eacc4;font-size:11px;margin:8px 0 0}
+.result{margin:17px auto 0;max-width:600px;padding:16px;border:1px solid #dcb45b66;border-radius:15px;background:linear-gradient(110deg,#d6a64218,#fff4d508);min-height:83px;display:flex;flex-direction:column;justify-content:center}
+.result-label{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:800}.winner{font-size:clamp(22px,3vw,32px);font-weight:900;margin-top:6px;overflow-wrap:anywhere}
+.side{display:grid;gap:16px}.section{padding:19px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.section h2{font-size:14px;margin:0;letter-spacing:.8px}.pill{font-size:10px;color:var(--gold2);border:1px solid var(--line);border-radius:30px;padding:5px 9px}
+textarea{width:100%;min-height:215px;resize:vertical;background:#08162d;border:1px solid #314766;color:#f7f8fc;border-radius:12px;padding:13px;font:13px/1.7 ui-monospace,Consolas,monospace;outline:none}
+textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8bd6218}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.controls button,.controls .file-label{flex:1;text-align:center;min-width:100px}
+input[type=file]{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#09182f;border:1px solid #2a4163;border-radius:13px;padding:12px}.stat b{display:block;color:var(--gold2);font-size:25px}.stat span{color:var(--muted);font-size:10px;letter-spacing:.6px}
+.check{display:flex;align-items:center;gap:8px;color:#c7d1e1;font-size:12px;margin-top:13px}.check input{accent-color:#d9ad54;width:16px;height:16px}
+.history-list{max-height:190px;overflow:auto;display:grid;gap:7px}.history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#09182f;border:1px solid #293e5e;padding:9px 11px;border-radius:10px;font-size:12px}.history-item b{color:#f4d38c}.history-item small{color:#8394af;white-space:nowrap}
+.empty{color:#8797b1;font-size:12px;text-align:center;padding:18px}
+footer{text-align:center;color:#71829e;font-size:10px;letter-spacing:1px;padding:8px 20px 25px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.modal{position:fixed;inset:0;background:#020817dd;display:none;place-items:center;z-index:20;padding:20px}.modal.show{display:grid}.modal-card{width:min(560px,100%);text-align:center;padding:35px 25px;border:1px solid var(--gold);border-radius:24px;background:radial-gradient(circle at top,#23416a,#09162d 65%);box-shadow:0 0 90px #dcae4b33}.modal-card .crown{font-size:45px}.modal-card h2{color:var(--gold2);letter-spacing:3px;font-size:13px}.modal-card .big-name{font-size:clamp(28px,7vw,48px);font-weight:950;margin:16px 0 24px;overflow-wrap:anywhere}
+@media(max-width:850px){header{padding:18px 16px}main{padding:12px 14px 30px}.layout{grid-template-columns:1fr}.wheel-panel{padding:15px}.wheel-wrap{max-width:510px}.top-actions button{padding:9px 10px}.brand strong{font-size:13px}}
+@media(max-width:420px){.top-actions{justify-content:flex-end}.top-actions button{font-size:10px}.spin-btn{width:100%}.section{padding:15px}}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>🎯 SISTEM SPIN NAMA</h1>
-<p>Masukkan nama peserta dan tekan butang SPIN.</p>
-
-<canvas id="wheel" width="500" height="500"></canvas>
-
-<div>
-  <button onclick="spin()">🎡 SPIN SEKARANG</button>
-</div>
-
-<div id="winner">Nama pemenang akan dipaparkan di sini</div>
-
-<h3>Senarai Nama Peserta</h3>
-<textarea id="names">Ali
+<canvas id="confetti"></canvas>
+<header>
+  <div class="brand"><div class="brand-mark">UiTM</div><div><strong>LUCKY SPIN</strong><small>PREMIUM EDITION</small></div></div>
+  <div class="top-actions"><button id="fullscreenBtn">⛶ SKRIN PENUH</button><button id="soundBtn">♫ BUNYI: ON</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">RANDOM NAME PICKER</div>
+    <h1><span class="gradient">LET'S SPIN & WIN!</span></h1>
+    <p>Satu putaran, satu peluang, satu pemenang bertuah.</p>
+  </section>
+  <div class="layout">
+    <section class="panel wheel-panel">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="700" height="700" aria-label="Roda pemilihan nama"></canvas>
+        <div class="hub">SPIN</div>
+      </div>
+      <button class="gold-btn spin-btn" id="spinBtn">✦ &nbsp; SPIN NOW &nbsp; ✦</button>
+      <div class="hint">Tekan butang untuk memilih nama secara rawak</div>
+      <div class="result"><div class="result-label">PEMENANG BERTUAH</div><div class="winner" id="winner">Semoga berjaya!</div></div>
+    </section>
+    <aside class="side">
+      <section class="panel section">
+        <div class="section-head"><h2>✦ SENARAI PESERTA</h2><span class="pill" id="countPill">0 NAMA</span></div>
+        <textarea id="names" spellcheck="false" placeholder="Masukkan satu nama bagi setiap baris...">Ali
 Abu
 Aminah
 Siti
@@ -77,142 +85,129 @@ Ahmad
 Farah
 Hafiz
 Aisyah</textarea>
-<br>
-<button onclick="drawWheel()">KEMASKINI NAMA</button>
-<br>
-<label style="color:#17264a">
-<input type="checkbox" id="removeWinner" checked>
-Buang nama selepas menang
-</label>
-</div>
-
+        <div class="controls">
+          <button id="updateBtn">KEMAS KINI</button>
+          <label class="file-label" for="fileInput">↑ IMPORT FAIL</label>
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.txt">
+        </div>
+        <label class="check"><input type="checkbox" id="removeWinner" checked> Keluarkan nama selepas menang</label>
+        <div class="stats">
+          <div class="stat"><b id="participantStat">8</b><span>BAKI PESERTA</span></div>
+          <div class="stat"><b id="winnerStat">0</b><span>JUMLAH PEMENANG</span></div>
+        </div>
+      </section>
+      <section class="panel section">
+        <div class="section-head"><h2>🏆 REKOD PEMENANG</h2><span class="pill">SESI INI</span></div>
+        <div class="history-list" id="history"><div class="empty">Belum ada pemenang.</div></div>
+        <div class="controls"><button id="exportBtn">↓ MUAT TURUN REKOD</button><button id="resetBtn">RESET</button></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer>UiTM LUCKY SPIN • PREMIUM EDITION &nbsp; | &nbsp; DIREKA UNTUK AKTIVITI & MAJLIS</footer>
+<div class="modal" id="winnerModal"><div class="modal-card"><div class="crown">👑</div><h2>TAHNIAH KEPADA PEMENANG</h2><div class="big-name" id="modalName"></div><button class="gold-btn" id="closeModal">TERUSKAN</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-const canvas = document.getElementById("wheel");
-const ctx = canvas.getContext("2d");
-const colors = [
- "#e74c3c","#3498db","#f1c40f",
- "#2ecc71","#9b59b6","#e67e22",
- "#1abc9c","#34495e"
-];
-
-let rotation = 0;
-let spinning = false;
-
-function getNames() {
- return document.getElementById("names")
- .value.split("\n").map(x => x.trim()).filter(Boolean);
-}
-
-function drawWheel() {
- const names = getNames();
- const n = names.length;
- ctx.clearRect(0,0,500,500);
-
- if (!n) {
-   ctx.fillStyle="#17264a";
-   ctx.font="24px Arial";
-   ctx.textAlign="center";
-   ctx.fillText("Masukkan nama peserta",250,250);
-   return;
- }
-
- const slice = Math.PI*2/n;
- ctx.save();
- ctx.translate(250,250);
- ctx.rotate(rotation);
-
- names.forEach((name,i) => {
-   const start = -Math.PI/2 + i*slice;
-   const end = start+slice;
-
-   ctx.beginPath();
-   ctx.moveTo(0,0);
-   ctx.arc(0,0,235,start,end);
-   ctx.closePath();
-   ctx.fillStyle=colors[i%colors.length];
-   ctx.fill();
-   ctx.strokeStyle="white";
-   ctx.lineWidth=3;
-   ctx.stroke();
-
-   ctx.save();
-   ctx.rotate(start+slice/2);
-   ctx.textAlign="right";
-   ctx.fillStyle="white";
-   ctx.font="bold 17px Arial";
-   ctx.fillText(name,210,6,175);
-   ctx.restore();
+const $=id=>document.getElementById(id);
+const canvas=$('wheel'),ctx=canvas.getContext('2d');
+const colors=['#b83d50','#2469a6','#d49a32','#247b69','#674a9a','#c66b36','#287f9a','#8c476e','#597b42','#40558e'];
+let names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+let angle=0,spinning=false,soundOn=true,history=[],audioCtx=null;
+const TAU=Math.PI*2;
+function syncNames(){names=$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);$('countPill').textContent=names.length+' NAMA';$('participantStat').textContent=names.length;drawWheel();}
+function drawWheel(){
+ const w=canvas.width,c=w/2,r=325;ctx.clearRect(0,0,w,w);
+ if(!names.length){ctx.fillStyle='#d9b76f';ctx.font='bold 26px Arial';ctx.textAlign='center';ctx.fillText('SENARAI PESERTA KOSONG',c,c);return;}
+ const slice=TAU/names.length;
+ ctx.save();ctx.translate(c,c);ctx.rotate(angle);
+ names.forEach((name,i)=>{
+  const start=-Math.PI/2+i*slice,end=start+slice;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];ctx.fill();
+  ctx.strokeStyle='#f7dfaa';ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.rotate(start+slice/2);ctx.textAlign='right';ctx.textBaseline='middle';
+  const maxFont=names.length>35?13:names.length>20?16:20;
+  ctx.font=`800 ${maxFont}px Arial`;ctx.fillStyle='#fff';
+  ctx.shadowColor='#0008';ctx.shadowBlur=4;
+  let label=name.length>23?name.slice(0,21)+'…':name;
+  ctx.fillText(label,r-24,0,r*.56);ctx.restore();
  });
-
  ctx.restore();
-
- // Penunjuk
- ctx.beginPath();
- ctx.moveTo(250,5);
- ctx.lineTo(232,43);
- ctx.lineTo(268,43);
- ctx.closePath();
- ctx.fillStyle="#17264a";
- ctx.fill();
+ ctx.beginPath();ctx.arc(c,c,r+2,0,TAU);ctx.strokeStyle='#f0ce82';ctx.lineWidth=8;ctx.stroke();
 }
-
-function spin() {
- if (spinning) return;
-
- const names = getNames();
- if (!names.length) {
-   alert("Sila masukkan nama peserta.");
-   return;
- }
-
- spinning = true;
- document.getElementById("winner").textContent="Sedang memilih...";
- const winnerIndex=Math.floor(Math.random()*names.length);
- const slice=Math.PI*2/names.length;
-
- const target=(
-   -((winnerIndex+0.5)*slice)%(Math.PI*2)
-   +Math.PI*2
- )%(Math.PI*2);
-
- const current=((rotation%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);
- const extra=6*Math.PI*2;
- const change=extra+(target-current+Math.PI*2)%(Math.PI*2);
-
- const start=rotation;
- const duration=5000;
- const startTime=performance.now();
-
- function animate(now) {
-   const progress=Math.min((now-startTime)/duration,1);
-   const ease=1-Math.pow(1-progress,4);
-
-   rotation=start+change*ease;
-   drawWheel();
-
-   if(progress<1) {
-     requestAnimationFrame(animate);
-   } else {
-     rotation=start+change;
-     drawWheel();
-     const winner=names[winnerIndex];
-     document.getElementById("winner").textContent=
-       "🏆 PEMENANG: "+winner;
-
-     if(document.getElementById("removeWinner").checked) {
-       const updated=getNames();
-       updated.splice(winnerIndex,1);
-       document.getElementById("names").value=updated.join("\n");
-     }
-
-     spinning=false;
-   }
- }
-
- requestAnimationFrame(animate);
+function tone(freq=440,duration=.12,type='sine',volume=.045){
+ if(!soundOn)return;
+ try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
 }
-
-drawWheel();
+function spin(){
+ if(spinning)return;
+ syncNames();if(!names.length){alert('Sila masukkan nama peserta dahulu.');return;}
+ if(names.length===1){finishWinner(0);return;}
+ spinning=true;$('spinBtn').disabled=true;$('winner').textContent='Roda sedang berpusing...';
+ const n=names.length,slice=TAU/n,index=Math.floor(Math.random()*n);
+ const current=((angle%TAU)+TAU)%TAU;
+ const desired=((-(index+.5)*slice%TAU)+TAU)%TAU;
+ const delta=8*TAU+(desired-current+TAU)%TAU;
+ const start=angle,duration=5700,startTime=performance.now();let lastTick=-1;
+ function frame(now){
+  const p=Math.min((now-startTime)/duration,1),ease=1-Math.pow(1-p,5);
+  angle=start+delta*ease;drawWheel();
+  const tick=Math.floor((angle-start)/(.12));
+  if(tick!==lastTick){tone(180+Math.min(500,p*500),.035,'square',.018);lastTick=tick;}
+  if(p<1)requestAnimationFrame(frame);
+  else{angle=start+delta;drawWheel();finishWinner(index);}
+ }
+ requestAnimationFrame(frame);
+}
+function finishWinner(index){
+ const winner=names[index];$('winner').textContent=winner;$('modalName').textContent=winner;$('winnerModal').classList.add('show');
+ history.unshift({name:winner,time:new Date().toLocaleString('ms-MY')});
+ if($('removeWinner').checked){names.splice(index,1);$('names').value=names.join('\n');}
+ spinning=false;$('spinBtn').disabled=false;updateStats();renderHistory();celebrate();tone(660,.22,'sine',.07);setTimeout(()=>tone(880,.35,'sine',.06),170);
+}
+function updateStats(){$('participantStat').textContent=names.length;$('winnerStat').textContent=history.length;$('countPill').textContent=names.length+' NAMA';drawWheel();}
+function renderHistory(){
+ const el=$('history');el.innerHTML='';
+ if(!history.length){el.innerHTML='<div class="empty">Belum ada pemenang.</div>';return;}
+ history.forEach((h,i)=>{const row=document.createElement('div');row.className='history-item';const b=document.createElement('b');b.textContent=(history.length-i)+'. '+h.name;const small=document.createElement('small');small.textContent=h.time;row.append(b,small);el.append(row);});
+}
+$('spinBtn').addEventListener('click',spin);
+$('updateBtn').addEventListener('click',()=>{syncNames();$('winner').textContent='Senarai peserta dikemas kini.';});
+$('fileInput').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(/\.(xlsx|xls)$/i.test(file.name)){
+   if(!window.XLSX)throw new Error('Pustaka Excel belum dapat dimuatkan. Cuba fail CSV atau TXT.');
+   const data=await file.arrayBuffer(),wb=XLSX.read(data),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+   const imported=rows.flat().map(v=>String(v).trim()).filter(Boolean);
+   $('names').value=imported.join('\n');
+  }else{$('names').value=(await file.text()).split(/\r?\n/).map(x=>x.split(',')[0].trim()).filter(Boolean).join('\n');}
+  syncNames();$('winner').textContent='Fail berjaya diimport.';
+ }catch(err){alert(err.message||'Tidak dapat membaca fail.');}
+ e.target.value='';
+});
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent='♫ BUNYI: '+(soundOn?'ON':'OFF');});
+$('fullscreenBtn').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
+$('closeModal').addEventListener('click',()=>$('winnerModal').classList.remove('show'));
+$('winnerModal').addEventListener('click',e=>{if(e.target===$('winnerModal'))$('winnerModal').classList.remove('show');});
+$('resetBtn').addEventListener('click',()=>{
+ if(!confirm('Reset rekod pemenang dan pulihkan senarai peserta asal? Sila masukkan semula senarai jika perlu.'))return;
+ history=[];$('winner').textContent='Semoga berjaya!';renderHistory();updateStats();
+});
+$('exportBtn').addEventListener('click',()=>{
+ if(!history.length){alert('Belum ada rekod untuk dimuat turun.');return;}
+ const rows=[['Bil','Nama Pemenang','Tarikh / Masa'],...history.map((h,i)=>[i+1,h.name,h.time])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='rekod-pemenang-uitm-lucky-spin.csv';a.click();URL.revokeObjectURL(url);
+});
+function celebrate(){
+ const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
+ const pieces=Array.from({length:150},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.5,v:2+Math.random()*5,s:4+Math.random()*7,a:Math.random()*6.28,color:['#f5d58c','#fff0bd','#4b9bd1','#d85a70','#56b99a'][Math.floor(Math.random()*5)]}));
+ let frame=0;function draw(){x.clearRect(0,0,c.width,c.height);pieces.forEach(p=>{p.y+=p.v*devicePixelRatio;p.x+=Math.sin(p.y/35)*2*devicePixelRatio;p.a+=.08;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.color;x.fillRect(-p.s,p.s/2,p.s*2*devicePixelRatio,p.s*devicePixelRatio);x.restore();});if(++frame<150)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height);}draw();
+}
+addEventListener('resize',drawWheel);
+syncNames();renderHistory();updateStats();
 </script>
 </body>
 </html>
