@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Spin Nama UiTM</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#101d42,#293f75);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  color: #17264a;
+  padding: 25px;
+  border-radius: 18px;
+}
+h1 { color: #17264a; }
+canvas {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+}
+textarea {
+  width: 90%;
+  height: 130px;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  padding: 14px 28px;
+  margin: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #173d86;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #e3a521; }
+#winner {
+  font-size: 27px;
+  font-weight: bold;
+  color: #bd7910;
+  margin: 15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎯 SISTEM SPIN NAMA</h1>
+<p>Masukkan nama peserta dan tekan butang SPIN.</p>
+
+<canvas id="wheel" width="500" height="500"></canvas>
+
+<div>
+  <button onclick="spin()">🎡 SPIN SEKARANG</button>
+</div>
+
+<div id="winner">Nama pemenang akan dipaparkan di sini</div>
+
+<h3>Senarai Nama Peserta</h3>
+<textarea id="names">Ali
+Abu
+Aminah
+Siti
+Ahmad
+Farah
+Hafiz
+Aisyah</textarea>
+<br>
+<button onclick="drawWheel()">KEMASKINI NAMA</button>
+<br>
+<label style="color:#17264a">
+<input type="checkbox" id="removeWinner" checked>
+Buang nama selepas menang
+</label>
+</div>
+
+<script>
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const colors = [
+ "#e74c3c","#3498db","#f1c40f",
+ "#2ecc71","#9b59b6","#e67e22",
+ "#1abc9c","#34495e"
+];
+
+let rotation = 0;
+let spinning = false;
+
+function getNames() {
+ return document.getElementById("names")
+ .value.split("\n").map(x => x.trim()).filter(Boolean);
+}
+
+function drawWheel() {
+ const names = getNames();
+ const n = names.length;
+ ctx.clearRect(0,0,500,500);
+
+ if (!n) {
+   ctx.fillStyle="#17264a";
+   ctx.font="24px Arial";
+   ctx.textAlign="center";
+   ctx.fillText("Masukkan nama peserta",250,250);
+   return;
+ }
+
+ const slice = Math.PI*2/n;
+ ctx.save();
+ ctx.translate(250,250);
+ ctx.rotate(rotation);
+
+ names.forEach((name,i) => {
+   const start = -Math.PI/2 + i*slice;
+   const end = start+slice;
+
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.arc(0,0,235,start,end);
+   ctx.closePath();
+   ctx.fillStyle=colors[i%colors.length];
+   ctx.fill();
+   ctx.strokeStyle="white";
+   ctx.lineWidth=3;
+   ctx.stroke();
+
+   ctx.save();
+   ctx.rotate(start+slice/2);
+   ctx.textAlign="right";
+   ctx.fillStyle="white";
+   ctx.font="bold 17px Arial";
+   ctx.fillText(name,210,6,175);
+   ctx.restore();
+ });
+
+ ctx.restore();
+
+ // Penunjuk
+ ctx.beginPath();
+ ctx.moveTo(250,5);
+ ctx.lineTo(232,43);
+ ctx.lineTo(268,43);
+ ctx.closePath();
+ ctx.fillStyle="#17264a";
+ ctx.fill();
+}
+
+function spin() {
+ if (spinning) return;
+
+ const names = getNames();
+ if (!names.length) {
+   alert("Sila masukkan nama peserta.");
+   return;
+ }
+
+ spinning = true;
+ document.getElementById("winner").textContent="Sedang memilih...";
+ const winnerIndex=Math.floor(Math.random()*names.length);
+ const slice=Math.PI*2/names.length;
+
+ const target=(
+   -((winnerIndex+0.5)*slice)%(Math.PI*2)
+   +Math.PI*2
+ )%(Math.PI*2);
+
+ const current=((rotation%(Math.PI*2))+(Math.PI*2))%(Math.PI*2);
+ const extra=6*Math.PI*2;
+ const change=extra+(target-current+Math.PI*2)%(Math.PI*2);
+
+ const start=rotation;
+ const duration=5000;
+ const startTime=performance.now();
+
+ function animate(now) {
+   const progress=Math.min((now-startTime)/duration,1);
+   const ease=1-Math.pow(1-progress,4);
+
+   rotation=start+change*ease;
+   drawWheel();
+
+   if(progress<1) {
+     requestAnimationFrame(animate);
+   } else {
+     rotation=start+change;
+     drawWheel();
+     const winner=names[winnerIndex];
+     document.getElementById("winner").textContent=
+       "🏆 PEMENANG: "+winner;
+
+     if(document.getElementById("removeWinner").checked) {
+       const updated=getNames();
+       updated.splice(winnerIndex,1);
+       document.getElementById("names").value=updated.join("\n");
+     }
+
+     spinning=false;
+   }
+ }
+
+ requestAnimationFrame(animate);
+}
+
+drawWheel();
+</script>
+</body>
+</html>
